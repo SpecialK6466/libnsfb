@@ -35,6 +35,11 @@
     #if __DARWIN_BYTE_ORDER == __DARWIN_BIG_ENDIAN
         #define NSFB_BE_BYTE_ORDER
     #endif
+#elif defined(__DREAMCAST__) || defined(__KOS__)
+    /* KOS / newlib: rely on compiler byte-order macros; no <endian.h> */
+    #if defined(__BYTE_ORDER__) && (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
+        #define NSFB_BE_BYTE_ORDER
+    #endif
 #elif defined(__FreeBSD__)
     /* freebsd has the include somewhere different */
     #include <machine/endian.h>
